@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Spacer?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 64px;
+      margin-top: 60px;
+      margin-bottom: 40px;
+    }
+
+    .options {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-bottom: 30px;
+    }
+
+    .option {
+      font-size: 48px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      padding: 15px 30px;
+      border-radius: 20px;
+    }
+
+    #yes {
+      color: white;
+      background-color: hotpink;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 35px rgba(255, 105, 180, 0.9);
+    }
+
+    #no {
+      color: #666;
+      background-color: #e0e0e0;
+    }
+
+    #message {
+      font-size: 48px;
+      color: hotpink;
+      margin-top: 20px;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.6s ease;
+    }
+
+    #message.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 30px;
+      animation: floatUp 2.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-300px); opacity: 0; }
+    }
+
+    .gif {
+      width: 300px;
+      margin-top: 20px;
+      transition: transform 0.3s;
+    }
+
+    .gif.jump {
+      animation: jump 0.6s ease;
+    }
+
+    @keyframes jump {
+      0% { transform: translateY(0); }
+      30% { transform: translateY(-50px); }
+      60% { transform: translateY(0); }
+      100% { transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Idziemy na spacer?</h1>
+
+  <div class="options">
+    <div id="yes" class="option">TAK</div>
+    <div id="no" class="option">NIE</div>
+  </div>
+
+  <div id="message">Yay! Idziemy na spacer! 🐕💖</div>
+
+  <img
+    id="dog"
+    class="gif"
+    src="https://www.picgifs.com/graphics/b/bernese-mountain-dog/graphics-bernese-mountain-dog-445348.gif"
+    alt="Berneński pies pasterski"
+  >
+
+  <script>
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const message = document.getElementById("message");
+  const dog = document.getElementById("dog");
+
+  yes.addEventListener("click", () => {
+    message.classList.add("show");
+
+    for (let i = 0; i < 15; i++) createHeart();
+
+    dog.classList.remove("jump");
+    void dog.offsetWidth;
+    dog.classList.add("jump");
+  });
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = 2 + Math.random() * 1.5 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+
+  // --- Efekt uciekającego "NIE" ---
+  document.addEventListener("mousemove", (e) => {
+    const noRect = no.getBoundingClientRect();
+    const offset = 80; // odległość ucieknięcia w px
+
+    const distanceX = e.clientX - (noRect.left + noRect.width / 2);
+    const distanceY = e.clientY - (noRect.top + noRect.height / 2);
+
+    // jeśli kursor jest blisko przycisku
+    if (Math.abs(distanceX) < 100 && Math.abs(distanceY) < 50) {
+      let newX = no.offsetLeft - distanceX / 2;
+      let newY = no.offsetTop - distanceY / 2;
+
+      // ograniczenie ruchu w obrębie okna
+      newX = Math.max(0, Math.min(window.innerWidth - no.offsetWidth, newX));
+      newY = Math.max(0, Math.min(window.innerHeight - no.offsetHeight, newY));
+
+      no.style.position = "absolute";
+      no.style.left = newX + "px";
+      no.style.top = newY + "px";
+    }
+  });
+</script>
+
+</body>
+</html>
